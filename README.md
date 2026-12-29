@@ -1,6 +1,6 @@
 # 甄心甄意·衣柜｜SillyTavern 服务端存储插件
 
-**服务端 1.0.5** · [下载服务端 ZIP 与升级工具](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/tag/v1.0.5) · [安装前端 2.5.0-ext.6](https://github.com/dis0neplay/zhenxin-wardrobe#readme) · [迁移与回退指南](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/UPGRADE.md)
+**服务端 1.0.5** · **[Windows 首选 · 下载双击安装包](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/zhenxin-wardrobe-server-setup-1.0.5-windows-x64.zip)** · [前端 2.5.0-ext.6](https://github.com/dis0neplay/zhenxin-wardrobe#readme) · [其他安装包与工具](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/tag/v1.0.5) · [手动迁移与回退指南](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/UPGRADE.md)
 
 这个可选后端把服饰、图片和快照保存在酒馆账号的数据目录。同一账号登录同一台酒馆，手机和电脑就能读取同一份库存。安装需要操作酒馆服务器的权限，云端酒馆请联系管理员。只需浏览器本地存储时，安装前端即可。
 
@@ -8,6 +8,35 @@
 > **旧版用户不要先删、先卸载或直接换掉整个后端目录。** 1.0.4 及更早版本的全部库存和原图可能还在 `plugins/zhenxin-wardrobe/data/`。先导出带图 ZIP，停服备份，再原地升级。确认独立账号库可用之前，请保留旧目录。
 
 ## 安装方式
+
+### Windows 双击安装
+
+酒馆运行在自己的 Windows 10 / 11 64 位电脑上，**新装、旧版升级、Git 更新都用同一个包**。解压后可打开「跟着图装.html」看图操作。
+
+[下载 Windows 安装包（含图解）](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/zhenxin-wardrobe-server-setup-1.0.5-windows-x64.zip) · [校验文件](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/SHA256SUMS.txt)
+
+1. **以前用过衣柜？先别删旧文件夹。** 能打开完整衣柜时，先在「导入 / 导出 → 导出数据包」全选衣柜，分类选「全部」，关闭「压缩图片」，导出 ZIP 存到酒馆外。首次使用可跳过这一步。
+2. 关掉启动酒馆的窗口，只关网页还不够。把安装包解压到桌面，双击 **甄心甄意-衣柜后端安装.exe**。
+3. 点「选择文件夹」，选平时启动酒馆的文件夹（里面有 `server.js`），再点「检查目录」。原来装过后端却提示首次安装，请先核对位置。确认选对后，勾选「我已关掉酒馆」。如果还有「允许开启酒馆的插件功能」，请确认其他后端插件都可信，再勾选。
+4. 点「开始安装」。看到衣服清单时按下方提示选择。最后点「完成」，像平时一样启动酒馆，用原来的浏览器、网址和账号核对件数和正反面图片。
+
+- **新衣柜从没用过**　找到一份完整的旧库后，先备份，再自动导入。
+- **已经有衣服**　点「查看清单」核对。选「确认添加」只补缺少的衣服，重复的跳过，编号相同但内容不同的两件都保留。拿不准就选「这次先不加」，以后可以再打开安装器。
+- **建议保留备份**　直接点「完成」就会保留。只有导入成功并核对通过，才可以勾选「把这次的备份移到回收站」，再点「移到回收站」。只移走本次安装器生成的备份，旧库原件和以前的备份都保留。
+
+**安装器只装后端。** 要看到衣柜按钮，还需启用[衣柜扩展或助手脚本](https://github.com/dis0neplay/zhenxin-wardrobe#安装和更新)，已有可用的就不用重装。自动导入只适用于默认单账号的完整本地旧库。多账号、多个来源或图片不全，请保留原件，到「设置 → 关于 → 历史库存恢复」核对。只在浏览器里存过衣服，请回到原浏览器操作。
+
+只剩旧插件的 `data` 备份？先看[旧库副本恢复步骤](https://github.com/dis0neplay/zhenxin-wardrobe-server#从本人的旧库副本恢复)。换电脑时要同时保留原账号 `user/images/` 里的图片。
+
+需要 Node.js 20 或以上。新装和手动版升级使用内置后端 1.0.5，无需 Git。已有官方 Git 安装会联网更新，需安装 Git。程序未签名，系统拦截时请用[手动安装方式](https://github.com/dis0neplay/zhenxin-wardrobe-server#手动安装或升级)。云端酒馆请联系管理员。
+
+备份在酒馆文件夹里的 `zhenxin-wardrobe-backups/`，也可以点「打开备份」。里面可能有私人设置，请勿发到群里。安装器只备份能识别的衣柜相关文件、旧程序和已有配置，重要数据请另存完整账号目录。
+
+使用自定义启动参数指定配置、端口或数据位置时，请由管理员核对实际目录，使用下方手动步骤。
+
+### 其他安装方式
+
+已用双击包完成安装的用户可直接看[迁移后核验](#迁移后核验)。以下方式只选一种。
 
 | 当前情况 | 下一步 |
 | --- | --- |
@@ -26,9 +55,10 @@ enableServerPlugins: true
 ## 旧版升级
 
 1. **先从能看到完整库存的页面导出。** 在衣柜「导入 / 导出 → 导出数据包」中全选衣柜，分类保持「全部」，核对件数，关闭「压缩图片」后导出 ZIP。如有缺图提示，请保留旧图目录。若遇保存冲突，请在原标签页先导出救援 ZIP。
-2. **确认现有安装方式。** 在 `plugins/` 下查找 `zhenxin-wardrobe/` 或 `zhenxin-wardrobe-server/`。目录里有 `.git` 时，先核实远端地址，再按 Git 方式更新。手动安装可先执行下方只读预检。
-3. **关闭酒馆服务，备份到酒馆目录外。** 备份整个旧插件文件夹，包含其中的 `data/`，同时备份实际数据根目录下的账号数据。保留未启用账号、旧公共库和原浏览器中的库存。为完整备份、迁移副本和图片归档预留磁盘空间。
-4. **按原方式安装新版程序，启动酒馆完成迁移，再更新前端。** 运行安装工具只会安装程序。真正复制旧库发生在新版后端启动时。请按[迁移后核验](#迁移后核验)检查结果。
+2. **Windows 用户首选[双击安装包](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/zhenxin-wardrobe-server-setup-1.0.5-windows-x64.zip)。** 关掉启动酒馆的窗口，另存旧插件和账号数据后，按上方[双击安装步骤](#windows-双击安装)操作，再跳到[迁移后核验](#迁移后核验)。
+3. **其他方式请确认现有安装位置。** 在 `plugins/` 下查找 `zhenxin-wardrobe/` 或 `zhenxin-wardrobe-server/`。目录里有 `.git` 时，先核实远端地址，再按 Git 方式更新。手动安装可先执行下方只读预检。
+4. **关闭酒馆服务，备份到酒馆目录外。** 备份整个旧插件文件夹，包含其中的 `data/`，同时备份实际数据根目录下的账号数据。保留未启用账号、旧公共库和原浏览器中的库存。为完整备份、迁移副本和图片归档预留磁盘空间。
+5. **用命令安装的用户**，请按原方式更新程序，启动酒馆完成迁移，再更新前端。`upgrade.cjs` 只安装程序，旧库由后端启动时复制。Windows 双击安装包可以在启动前导入。请按[迁移后核验](#迁移后核验)检查结果。
 
 ## 使用 Git 安装或更新
 
@@ -76,6 +106,8 @@ node ./upgrade.cjs --root "D:\SillyTavern" --stopped
 
 ### 库存迁移规则
 
+下表说明后端启动时的处理。Windows 双击包已经导入的衣服无需再手动导入。
+
 后端启动时先检查已启用账号对应的旧插件 `data/`，再检查账号下的 `import/`。后端只复制识别的索引、分片、图片和备份，逐文件校验，旧来源保持原样。相同内容按摘要去重。
 
 | 启动时的情况 | 会发生什么 |
@@ -107,7 +139,7 @@ node ./upgrade.cjs --root "D:\SillyTavern" --stopped
 
 ### 从手动安装改用 Git
 
-先按[手动升级](#手动安装或升级)原地更新到 1.0.5，启动酒馆并完成上述核验。确认各账号旧库、尚未处理的副本和未启用账号均有备份后，停服，将**原后端整个移到酒馆目录外留存**，再按[首次 Git 安装](#使用-git-安装或更新)执行。重启后再检查一次数量和原图。
+先用[Windows 双击安装包](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/zhenxin-wardrobe-server-setup-1.0.5-windows-x64.zip)或按[手动升级](#手动安装或升级)原地更新到 1.0.5，启动酒馆并完成上述核验。确认各账号旧库、尚未处理的副本和未启用账号均有备份后，停服，将**原后端整个移到酒馆目录外留存**，再按[首次 Git 安装](#使用-git-安装或更新)执行。重启后再检查一次数量和原图。
 
 ## 从本人的旧库副本恢复
 
@@ -115,7 +147,8 @@ node ./upgrade.cjs --root "D:\SillyTavern" --stopped
 
 1. 停服并备份现有库。把找到的旧库先还原到独立位置，保留原件。按上表选择本账号的**导入目录**。若已有内容，先单独保存那一批，避免混放。
 2. 单用户复制旧插件 `data/` **里面的内容**。多用户只复制本人原 `data/users/<原账号摘要>/` **里面的内容**。保留目录层级和已有备份。不要多套一层 `data/`，不要直接写进现用库。
-3. 重启酒馆。若账号已有目标目录，请手动核对「旧插件」候选。若没有目标目录，请先在当前库存核对迁入结果。
+3. 默认单账号的 Windows 用户可以在启动前打开[双击安装包](https://github.com/dis0neplay/zhenxin-wardrobe-server/releases/download/v1.0.5/zhenxin-wardrobe-server-setup-1.0.5-windows-x64.zip)，按提示导入并核对。若已成功导入，启动酒馆核对件数和图片即可。
+4. 其他情况请启动酒馆。若账号已有目标目录，请手动核对「旧插件」候选。若没有目标目录，请先在当前库存核对迁入结果。
 
 单用户导入位置示例，实际还应保留已有的备份索引和其他库存文件。
 
@@ -153,7 +186,6 @@ node ./upgrade.cjs --root "D:\SillyTavern" --stopped --recover
 
 <details>
 <summary>展开查看索引、分片、快照和图片的用途</summary>
-
 
 - `index.json` 为当前索引，`index.json.bak` 为上次普通保存前的索引。追加时若已有旧索引，另用 `index.before-append.bak` 保存追加前的索引，保留旧索引原件。
 - 当新旧两处已有库存时，当前库存保持原样，在 `legacy/<摘要>/` 中单独保留本账号的旧库存和图片。请在历史库存页核对「旧插件」来源的明细，再确认是否追加到新衣柜。
