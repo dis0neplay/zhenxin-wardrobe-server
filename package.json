@@ -1,0 +1,7 @@
+{
+  "name": "zhenxin-wardrobe-server",
+  "version": "1.0.5",
+  "type": "commonjs",
+  "main": "index.js",
+  "description": "Server-side sharded storage and content-addressed image backend for the Zhenxin Wardrobe native SillyTavern extension."
+}
